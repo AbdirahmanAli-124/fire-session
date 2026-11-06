@@ -28,11 +28,11 @@ class MyApp extends StatelessWidget {
                 children: [
                  ClipOval(
   child: Image.asset(
-  'my_first_app/assets/images/muhammad_ali.png',
+  'assets/images/muhammad_ali.png',
   width: 280,
   height: 280,
   fit: BoxFit.cover,
-)
+),
 ),
                   const SizedBox(height: 20),
 
