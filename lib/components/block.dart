@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 class Block extends StatelessWidget {
@@ -5,6 +6,7 @@ class Block extends StatelessWidget {
   final String image;
   final Color colour;
   final int number;
+
   const Block(
     this.title,
     this.image, {
@@ -12,6 +14,7 @@ class Block extends StatelessWidget {
     required this.colour,
     this.number = 0,
   });
+
   @override
   Widget build(BuildContext context) {
     return Container(

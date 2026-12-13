@@ -1,6 +1,6 @@
-
 import 'package:flutter/material.dart';
-import 'block.dart';
+import 'package:my_first_app/components/block.dart';
+import 'package:my_first_app/components/mood_selector.dart';
 
 class HomePage extends StatelessWidget {
   final bool isDarkMode;
@@ -44,6 +44,7 @@ class HomePage extends StatelessWidget {
                     fit: BoxFit.cover,
                   ),
                 ),
+
                 const SizedBox(height: 20),
 
                 const Text(
@@ -97,33 +98,36 @@ class HomePage extends StatelessWidget {
                   ),
                 ),
 
-                const SizedBox(height: 25),
+                const SizedBox(height: 40),
 
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Block(
-                        "56 Wins",
-                        "assets/images/muhammad_ali.png",
-                        colour: Colors.amber,
-                        number: 56,
-                      ),
-                      Block(
-                        "37 Knockouts",
-                        "assets/images/muhammad_ali.png",
-                        colour: Colors.green,
-                        number: 37,
-                      ),
-                      Block(
-                        "5 Losses",
-                        "assets/images/muhammad_ali.png",
-                        colour: Colors.red,
-                        number: 5,
-                      ),
-                    ],
-                  ),
+                const MoodSelector(),
+
+                const SizedBox(height: 40),
+
+                const Wrap(
+                  spacing: 20,
+                  runSpacing: 20,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    Block(
+                      "56 Wins",
+                      "assets/images/muhammad_ali.png",
+                      colour: Colors.amber,
+                      number: 56,
+                    ),
+                    Block(
+                      "37 Knockouts",
+                      "assets/images/muhammad_ali.png",
+                      colour: Colors.green,
+                      number: 37,
+                    ),
+                    Block(
+                      "5 Losses",
+                      "assets/images/muhammad_ali.png",
+                      colour: Colors.red,
+                      number: 5,
+                    ),
+                  ],
                 ),
 
                 const SizedBox(height: 25),

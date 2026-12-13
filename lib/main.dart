@@ -1,7 +1,5 @@
-
 import 'package:flutter/material.dart';
-import 'home.dart';
-
+import 'package:my_first_app/screen/home.dart';
 void main() {
   runApp(const MyApp());
 }
