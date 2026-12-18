@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:my_first_app/screen/home.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -13,6 +14,7 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
   ThemeMode _themeMode = ThemeMode.light;
+  int _selectedIndex = 0;
 
   void _toggleTheme() {
     setState(() {
@@ -24,6 +26,29 @@ class _MyAppState extends State<MyApp> {
     });
   }
 
+  void _onNavigationTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
+  BottomNavigationBar _bottomNavigationBar() {
+    return BottomNavigationBar(
+      currentIndex: _selectedIndex,
+      onTap: _onNavigationTapped,
+      items: const [
+        BottomNavigationBarItem(
+          icon: Icon(Icons.home),
+          label: 'Home',
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.star),
+          label: 'Favorites',
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -31,10 +56,18 @@ class _MyAppState extends State<MyApp> {
       theme: ThemeData.light(),
       darkTheme: ThemeData.dark(),
       themeMode: _themeMode,
-      home: HomePage(
-        isDarkMode: _themeMode == ThemeMode.dark,
-        onToggleTheme: _toggleTheme,
-      ),
+      home: _selectedIndex == 0
+          ? HomePage(
+              isDarkMode: _themeMode == ThemeMode.dark,
+              onToggleTheme: _toggleTheme,
+              someBar: _bottomNavigationBar(),
+            )
+          : Scaffold(
+              appBar: AppBar(
+                title: const Text('Favorites'),
+              ),
+              bottomNavigationBar: _bottomNavigationBar(),
+            ),
     );
   }
 }
